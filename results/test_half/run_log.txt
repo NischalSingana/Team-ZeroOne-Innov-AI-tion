@@ -1,0 +1,6 @@
+[203s] vllm ready, 300 puzzles, 1,720,574,976 + 34,865,152 parameters
+[597s] 256/300 (samples 5+0)
+[695s] 300/300 (samples 5+0)
+[695s] 171 puzzles go to round 2
+[1696s] 171/171 (samples 0+8)
+done in 1697s, mean 2793 generated tokens/puzzle

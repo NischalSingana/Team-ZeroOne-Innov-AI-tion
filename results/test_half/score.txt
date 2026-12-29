@@ -1,0 +1,33 @@
+OBJECTIVE: 0.5880
+  seen: 0.5817
+      arith              9/12 = 0.750
+      blood              9/13 = 0.692
+      calendar           4/12 = 0.333
+      coding             6/13 = 0.462
+      direction          10/12 = 0.833
+      scheduling         5/13 = 0.385
+      seating            7/12 = 0.583
+      series             8/13 = 0.615
+  harder: 0.6034
+      arith              10/13 = 0.769
+      blood              9/12 = 0.750
+      calendar           3/12 = 0.250
+      coding             3/12 = 0.250
+      direction          11/13 = 0.846
+      scheduling         8/13 = 0.615
+      seating            6/12 = 0.500
+      series             11/13 = 0.846
+  unseen: 0.5813
+      bells              9/9 = 1.000
+      common_day         5/13 = 0.385
+      digit_scan         3/7 = 0.429
+      grid_moves         7/11 = 0.636
+      number_steps       4/9 = 0.444
+      odd_one_out        10/10 = 1.000
+      points_table       9/12 = 0.750
+      snail              4/11 = 0.364
+      sorting_machine    1/11 = 0.091
+      stack_queue        5/7 = 0.714
+rows=300 expected=300 empty_answers=0
+generations: 300 puzzles logged, mean 2793.5 generated tokens/puzzle (tie-breaker)
+VALID

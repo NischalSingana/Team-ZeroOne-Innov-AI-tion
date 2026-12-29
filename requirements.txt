@@ -1,0 +1,7 @@
+# Inference and training (the organisers' image already has these; Python 3.12-3.14)
+torch==2.13.0
+transformers==5.19.0
+peft==0.22.0
+vllm==0.32.0
+safetensors
+accelerate

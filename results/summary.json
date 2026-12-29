@@ -1,0 +1,461 @@
+{
+ "A_base": {
+  "obj": 0.4279,
+  "seen": 0.3646,
+  "harder": 0.3117,
+  "unseen": 0.612
+ },
+ "B_base": {
+  "obj": 0.4533,
+  "seen": 0.4231,
+  "harder": 0.2861,
+  "unseen": 0.6744
+ },
+ "A_tuned1": {
+  "obj": 0.4104,
+  "seen": 0.4575,
+  "harder": 0.4327,
+  "unseen": 0.3635
+ },
+ "A_tuned5": {
+  "obj": 0.4467,
+  "seen": 0.5176,
+  "harder": 0.4519,
+  "unseen": 0.3965
+ },
+ "A_tuned8": {
+  "obj": 0.4598,
+  "seen": 0.528,
+  "harder": 0.4527,
+  "unseen": 0.4193
+ },
+ "A_rule_basegreedy": {
+  "obj": 0.5419,
+  "seen": 0.4944,
+  "harder": 0.5232,
+  "unseen": 0.5959
+ },
+ "agree8": {
+  "8": [
+   60,
+   63
+  ],
+  "6-7": [
+   33,
+   49
+  ],
+  "1-3": [
+   23,
+   115
+  ],
+  "4-5": [
+   23,
+   73
+  ]
+ },
+ "B_final": {
+  "obj": 0.588,
+  "seen": 0.5817,
+  "harder": 0.6034,
+  "unseen": 0.5813
+ },
+ "B_tuned1": {
+  "obj": 0.4097,
+  "seen": 0.4896,
+  "harder": 0.4752,
+  "unseen": 0.3207
+ },
+ "B_tuned5": {
+  "obj": 0.4238,
+  "seen": 0.48,
+  "harder": 0.4856,
+  "unseen": 0.3487
+ },
+ "B_early": {
+  "n": 129,
+  "acc": 0.7829,
+  "late_n": 171,
+  "late_acc": 0.4386
+ },
+ "B_early_split": {
+  "seen": 0.45,
+  "harder": 0.5,
+  "unseen": 0.34
+ },
+ "B_tokens": 2793,
+ "B_basew0.5": {
+  "obj": 0.5611,
+  "seen": 0.5713,
+  "harder": 0.5633,
+  "unseen": 0.552
+ },
+ "B_basew1": {
+  "obj": 0.588,
+  "seen": 0.5817,
+  "harder": 0.6034,
+  "unseen": 0.5813
+ },
+ "B_basew1.5": {
+  "obj": 0.5854,
+  "seen": 0.5817,
+  "harder": 0.5946,
+  "unseen": 0.5813
+ },
+ "B_basew2": {
+  "obj": 0.5824,
+  "seen": 0.5721,
+  "harder": 0.5946,
+  "unseen": 0.5813
+ },
+ "B_basew100": {
+  "obj": 0.5812,
+  "seen": 0.5737,
+  "harder": 0.6042,
+  "unseen": 0.5702
+ },
+ "B_base2": {
+  "obj": 0.5017,
+  "seen": 0.5401,
+  "harder": 0.5441,
+  "unseen": 0.4466
+ },
+ "B_base4": {
+  "obj": 0.5399,
+  "seen": 0.5513,
+  "harder": 0.5641,
+  "unseen": 0.5144
+ },
+ "B_base6": {
+  "obj": 0.5669,
+  "seen": 0.5721,
+  "harder": 0.5737,
+  "unseen": 0.5579
+ },
+ "B_base8": {
+  "obj": 0.588,
+  "seen": 0.5817,
+  "harder": 0.6034,
+  "unseen": 0.5813
+ },
+ "B_agree0.6_note": {
+  "obj": 0.5351,
+  "seen": 0.5609,
+  "harder": 0.5929,
+  "unseen": 0.4783
+ },
+ "B_agree1.0_note": "needs base samples for all",
+ "family": [
+  [
+   "seen",
+   "arith",
+   [
+    7,
+    12
+   ],
+   [
+    9,
+    12
+   ]
+  ],
+  [
+   "seen",
+   "blood",
+   [
+    5,
+    13
+   ],
+   [
+    9,
+    13
+   ]
+  ],
+  [
+   "seen",
+   "calendar",
+   [
+    5,
+    12
+   ],
+   [
+    4,
+    12
+   ]
+  ],
+  [
+   "seen",
+   "coding",
+   [
+    4,
+    13
+   ],
+   [
+    6,
+    13
+   ]
+  ],
+  [
+   "seen",
+   "direction",
+   [
+    5,
+    12
+   ],
+   [
+    10,
+    12
+   ]
+  ],
+  [
+   "seen",
+   "scheduling",
+   [
+    4,
+    13
+   ],
+   [
+    5,
+    13
+   ]
+  ],
+  [
+   "seen",
+   "seating",
+   [
+    7,
+    12
+   ],
+   [
+    7,
+    12
+   ]
+  ],
+  [
+   "seen",
+   "series",
+   [
+    5,
+    13
+   ],
+   [
+    8,
+    13
+   ]
+  ],
+  [
+   "harder",
+   "arith",
+   [
+    10,
+    13
+   ],
+   [
+    10,
+    13
+   ]
+  ],
+  [
+   "harder",
+   "blood",
+   [
+    2,
+    12
+   ],
+   [
+    9,
+    12
+   ]
+  ],
+  [
+   "harder",
+   "calendar",
+   [
+    4,
+    12
+   ],
+   [
+    3,
+    12
+   ]
+  ],
+  [
+   "harder",
+   "coding",
+   [
+    1,
+    12
+   ],
+   [
+    3,
+    12
+   ]
+  ],
+  [
+   "harder",
+   "direction",
+   [
+    2,
+    13
+   ],
+   [
+    11,
+    13
+   ]
+  ],
+  [
+   "harder",
+   "scheduling",
+   [
+    2,
+    13
+   ],
+   [
+    8,
+    13
+   ]
+  ],
+  [
+   "harder",
+   "seating",
+   [
+    2,
+    12
+   ],
+   [
+    6,
+    12
+   ]
+  ],
+  [
+   "harder",
+   "series",
+   [
+    6,
+    13
+   ],
+   [
+    11,
+    13
+   ]
+  ],
+  [
+   "unseen",
+   "bells",
+   [
+    8,
+    9
+   ],
+   [
+    9,
+    9
+   ]
+  ],
+  [
+   "unseen",
+   "common_day",
+   [
+    9,
+    13
+   ],
+   [
+    5,
+    13
+   ]
+  ],
+  [
+   "unseen",
+   "digit_scan",
+   [
+    2,
+    7
+   ],
+   [
+    3,
+    7
+   ]
+  ],
+  [
+   "unseen",
+   "grid_moves",
+   [
+    7,
+    11
+   ],
+   [
+    7,
+    11
+   ]
+  ],
+  [
+   "unseen",
+   "number_steps",
+   [
+    6,
+    9
+   ],
+   [
+    4,
+    9
+   ]
+  ],
+  [
+   "unseen",
+   "odd_one_out",
+   [
+    8,
+    10
+   ],
+   [
+    10,
+    10
+   ]
+  ],
+  [
+   "unseen",
+   "points_table",
+   [
+    11,
+    12
+   ],
+   [
+    9,
+    12
+   ]
+  ],
+  [
+   "unseen",
+   "snail",
+   [
+    8,
+    11
+   ],
+   [
+    4,
+    11
+   ]
+  ],
+  [
+   "unseen",
+   "sorting_machine",
+   [
+    3,
+    11
+   ],
+   [
+    1,
+    11
+   ]
+  ],
+  [
+   "unseen",
+   "stack_queue",
+   [
+    6,
+    7
+   ],
+   [
+    5,
+    7
+   ]
+  ]
+ ]
+}

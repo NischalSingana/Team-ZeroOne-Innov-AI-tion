@@ -1,0 +1,40 @@
+{
+ "command": "python train_sft.py --model weights/base --train data/train_mix.jsonl.gz --max-tokens 5000000 --accum 4 --lr 2e-4 --rank 32 --alpha 32 --seed 0 --save-every 60 --out runs/main",
+ "base_model": "Qwen/Qwen3-1.7B @ 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+ "data": {
+  "file": "data/train_mix.jsonl.gz",
+  "sha256": "7aad4fbe0fb7a3971ad51829c39c9a13b22087f31c9da1088813d2c29de89efd",
+  "examples_planned": 18623,
+  "tokens_planned": 5000309,
+  "micro_batches": 1823
+ },
+ "lora": {
+  "r": 32,
+  "alpha": 32,
+  "dropout": 0.0,
+  "target_modules": [
+   "q_proj",
+   "k_proj",
+   "v_proj",
+   "o_proj",
+   "gate_proj",
+   "up_proj",
+   "down_proj"
+  ],
+  "parameters": 34865152
+ },
+ "optimizer": "AdamW(betas=(0.9,0.99), wd=0.01), grad clip 1.0, linear warmup 30 + cosine to 5% over 455 steps",
+ "lr": 0.0002,
+ "batch_tokens": 3000,
+ "accum": 4,
+ "max_len": 1536,
+ "seed": 0,
+ "precision": "fp16 (LoRA weights fp32)",
+ "versions": {
+  "python": "3.13",
+  "torch": "2.13",
+  "transformers": "5.19",
+  "peft": "0.22"
+ },
+ "note": "Written by hand from the launch command and the run's log: the run stopped with an out-of-memory error before the script saved this file. log_history.jsonl was written by the script."
+}
