@@ -11,9 +11,12 @@ model with two voices: LoRA adapter **on**, and, if those answers disagree, adap
 
 | Local test half, 300 puzzles not used for any choice | Seen | Harder | Unseen types | Objective |
 |---|---|---|---|---|
-| Qwen3-1.7B, zero-shot | 42% | 29% | 67% | 0.453 |
+| Qwen3-1.7B, zero-shot, one answer | 42% | 29% | 67% | 0.453 |
+| Qwen3-1.7B, zero-shot, majority of 8 answers | 43% | 43% | 65% | 0.504 |
 | Our adapter alone, one sample | 49% | 48% | 32% | 0.410 |
 | **Submitted system** | 58% | 60% | 58% | 0.588 |
+
+The two voting rows cost about the same: 2,870 generated tokens per puzzle for the zero-shot model, 2,793 for ours.
 
 Demo video: link in the submission form · Report: [report/report.pdf](report/report.pdf) · Weights: [Hugging Face](https://huggingface.co/NischalSingana/zeroone-puzzle-qwen3-1.7b/tree/12e84f9b69d25d43a22fcdb46e4720ac3dad6e39)
 
@@ -58,10 +61,10 @@ What `solve.py` does:
 
 1. Hashes the weights, counts the parameters, and loads the base model once with our LoRA adapter beside it
    (1,720,574,976 + 34,865,152 = **1,755,440,128** parameters in total).
-2. **Round 1:** each puzzle gets 5 short solutions from the *tuned* voice (adapter on) and 0 from the *base*
-   voice (adapter off), at temperature 0.6.
-3. If at least 4 of the 5 of the `ANSWER:` lines agree, the puzzle is finished.
-4. **Round 2:** otherwise it draws 0 more tuned and 8 more base solutions, and the most common `ANSWER:` wins.
+2. **Round 1, adapter on:** each puzzle gets 5 short solutions at temperature 0.6. If at least 4 of the 5 `ANSWER:`
+   lines agree, the puzzle is finished.
+3. **Round 2, adapter off:** otherwise the unmodified base model adds 8 solutions, and the most common `ANSWER:` among
+   all 13 wins.
 
 Every answer is copied from a model generation of at most 1,024 new tokens. The code never reads or parses the puzzle
 text: there is no solver, router, retrieval or tool at inference. No new batch starts after 95 minutes, which leaves 25

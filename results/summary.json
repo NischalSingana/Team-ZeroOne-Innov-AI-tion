@@ -457,5 +457,12 @@
     7
    ]
   ]
- ]
+ ],
+ "B_base8vote": {
+  "obj": 0.5045,
+  "seen": 0.4303,
+  "harder": 0.4255,
+  "unseen": 0.6458
+ },
+ "B_base8vote_tokens": 2870
 }
