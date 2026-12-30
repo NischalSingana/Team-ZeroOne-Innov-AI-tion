@@ -1,0 +1,13 @@
+{
+ "started_utc": "2026-12-30T07:22:24Z",
+ "gpu": "2 x Tesla T4",
+ "wall_seconds": 1745,
+ "gpu_hours": 0.969,
+ "global_steps": 279,
+ "planned_steps": 279,
+ "stopped_early": false,
+ "skipped_microbatches": 0,
+ "weight_sha256": {
+  "adapter/adapter_model.safetensors": "03853efed7fd12e8c3d8f0e4c2be3c33eb7e567e4237d25b7eaac988251e0a41"
+ }
+}

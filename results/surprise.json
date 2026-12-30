@@ -1,0 +1,42 @@
+{
+ "own: harder": {
+  "loss_per_token": 0.07,
+  "share_above_2": 0.006,
+  "tokens": 1815
+ },
+ "own: novel": {
+  "loss_per_token": 0.084,
+  "share_above_2": 0.003,
+  "tokens": 2107
+ },
+ "own: official": {
+  "loss_per_token": 0.063,
+  "share_above_2": 0.003,
+  "tokens": 1385
+ },
+ "worked: blood": {
+  "loss_per_token": 3.808,
+  "share_above_2": 0.234,
+  "tokens": 888
+ },
+ "worked: coding": {
+  "loss_per_token": 3.739,
+  "share_above_2": 0.288,
+  "tokens": 1454
+ },
+ "worked: direction": {
+  "loss_per_token": 1.793,
+  "share_above_2": 0.149,
+  "tokens": 1581
+ },
+ "worked: scheduling": {
+  "loss_per_token": 1.945,
+  "share_above_2": 0.198,
+  "tokens": 3460
+ },
+ "worked: seating": {
+  "loss_per_token": 2.669,
+  "share_above_2": 0.259,
+  "tokens": 2774
+ }
+}

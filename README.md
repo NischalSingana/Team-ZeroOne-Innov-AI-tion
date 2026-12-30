@@ -1,24 +1,23 @@
 # Small Brain, Big Reasoning: Team ZeroOne
 
-Innov-AI-tion 2027, Round 1. One **Qwen3-1.7B** with one LoRA adapter (1,755,440,128 parameters in total, limit 2.0 B)
-for logic and aptitude puzzles, **including puzzle types it has never seen**.
+Innov-AI-tion 2027, Round 1. One **Qwen3-1.7B** (1,720,574,976 parameters, limit 2.0 B) that solves logic and aptitude
+puzzles, **including puzzle types it has never seen**.
 
-**The idea in one line:** trust the fine-tuned model only when it agrees with itself, and otherwise ask the original.
+**The idea in one line:** show worked solutions only where the model cannot start on its own; everywhere else, let it
+practise on puzzles with an answer key and learn from its own correct attempts.
 
-Fine-tuning made the model better at puzzle types it was trained on and much worse at new ones, even with 60 training
-families instead of 8. But when the tuned model is out of its depth, its samples stop agreeing. So `solve.py` uses one
-model with two voices: LoRA adapter **on**, and, if those answers disagree, adapter **off**.
+| Locked test, 1,280 puzzles | Seen types | Harder | Unseen types | Objective | Tokens per puzzle |
+|---|---|---|---|---|---|
+| Qwen3-1.7B, one answer | 36.5% | 29.2% | 57.8% | 0.410 | 372 |
+| Qwen3-1.7B, majority of 8 answers | 44.2% | 39.2% | 66.7% | 0.503 | 2,979 |
+| Our model, one answer | 62.3% | 64.8% | 71.5% | 0.666 | 337 |
+| **Our model, `solve.py` (the submission)** | **69.0%** | **73.5%** | **78.5%** | **0.741** | **3,742** |
 
-| Local test half, 300 puzzles not used for any choice | Seen | Harder | Unseen types | Objective |
-|---|---|---|---|---|
-| Qwen3-1.7B, zero-shot, one answer | 42% | 29% | 67% | 0.453 |
-| Qwen3-1.7B, zero-shot, majority of 8 answers | 43% | 43% | 65% | 0.504 |
-| Our adapter alone, one sample | 49% | 48% | 32% | 0.410 |
-| **Submitted system** | 58% | 60% | 58% | 0.588 |
+The test is `data/final_test.jsonl`: 1,280 puzzles that no training, tuning or model choice ever used. "Unseen" means
+24 puzzle families that never occur in any training data. "Objective" is the official formula,
+seen^0.3 × harder^0.3 × unseen^0.4.
 
-The two voting rows cost about the same: 2,870 generated tokens per puzzle for the zero-shot model, 2,793 for ours.
-
-Demo video: link in the submission form · Report: [report/report.pdf](report/report.pdf) · Weights: [Hugging Face](https://huggingface.co/NischalSingana/zeroone-puzzle-qwen3-1.7b/tree/12e84f9b69d25d43a22fcdb46e4720ac3dad6e39)
+[Report (PDF)](report/report.pdf) · [Weights](https://huggingface.co/NischalSingana/zeroone-puzzle-qwen3-1.7b/tree/2383f8926a8b9199b012797886de2714fbf60c13) · Demo video: link in the submission form
 
 ## 1. Setup
 
@@ -28,117 +27,117 @@ Linux, one NVIDIA GPU with 16 GB or more, Python 3.12 to 3.14 (the organisers' i
 git clone https://github.com/NischalSingana/Team-ZeroOne-Innov-AI-tion.git
 cd Team-ZeroOne-Innov-AI-tion
 pip install -r requirements.txt
+hf download NischalSingana/zeroone-puzzle-qwen3-1.7b --revision 2383f8926a8b9199b012797886de2714fbf60c13 --local-dir weights
 ```
 
-## 2. Get the weights
+`weights/` is then a normal Hugging Face model folder: one set of merged weights, no adapter. The SHA-256 hashes are in
+[logs/weights_sha256.txt](logs/weights_sha256.txt); check them with `cd weights && sha256sum -c ../logs/weights_sha256.txt`.
 
-The base model files and our adapter are in one Hugging Face repository, pinned to one revision:
-
-```bash
-pip install -U huggingface_hub
-hf download NischalSingana/zeroone-puzzle-qwen3-1.7b --revision 12e84f9b69d25d43a22fcdb46e4720ac3dad6e39 --local-dir weights
-```
-
-```
-weights/                  Qwen3-1.7B, unmodified (config, tokenizer, 2 safetensors files)
-weights/adapter/          our LoRA adapter (adapter_config.json, adapter_model.safetensors)
-```
-
-`solve.py` also accepts the starter-kit layout `weights/base` + `weights/adapter`. SHA-256 hashes are in
-[logs/weights_sha256.txt](logs/weights_sha256.txt); check them with
-`cd weights && shasum -a 256 -c ../logs/weights_sha256.txt`.
-
-## 3. Run inference (offline)
+## 2. Run inference (offline)
 
 ```bash
 python solve.py --input test_inputs.jsonl --output-dir out/ --weights-dir weights/
 python validate.py out/predictions.csv test_inputs.jsonl out/generations.jsonl
 ```
 
-This writes `predictions.csv`, `generations.jsonl` and `run_info.json`.
+This writes `predictions.csv`, `generations.jsonl` and `run_info.json`. To watch the model solve a single puzzle:
+
+```bash
+python ask.py --weights-dir weights "A snail climbs a 36 m wall. Each day it climbs 6 m and each night it slips back 4 m. On which day does it first reach the top?"
+```
 
 What `solve.py` does:
 
-1. Hashes the weights, counts the parameters, and loads the base model once with our LoRA adapter beside it
-   (1,720,574,976 + 34,865,152 = **1,755,440,128** parameters in total).
-2. **Round 1, adapter on:** each puzzle gets 5 short solutions at temperature 0.6. If at least 4 of the 5 `ANSWER:`
-   lines agree, the puzzle is finished.
-3. **Round 2, adapter off:** otherwise the unmodified base model adds 8 solutions, and the most common `ANSWER:` among
-   all 13 wins.
+1. Hashes the weights, counts the parameters, and loads the model once.
+2. **Round 1:** every puzzle gets 5 solutions at temperature 0.6. If the most common `ANSWER:` is at least
+   4 votes ahead of the second one, the puzzle is finished.
+3. **Later rounds:** the undecided puzzles get up to 15 more solutions, and stop as soon as one answer has that lead.
+4. The most common `ANSWER:` wins. A tie goes to the answer the model gave with higher probability.
 
 Every answer is copied from a model generation of at most 1,024 new tokens. The code never reads or parses the puzzle
-text: there is no solver, router, retrieval or tool at inference. No new batch starts after 95 minutes, which leaves 25
-minutes of the 120-minute limit. If vLLM cannot start, the script falls back to transformers.
+text: there is no solver, router, retrieval or tool. No new batch starts after 90 minutes, which leaves 30 minutes of the
+120-minute limit. On a slow GPU the script lowers the number of votes instead, so that every puzzle gets an answer; for
+scale, a Tesla T4 needs 8.4 minutes for the first five answers to 200 puzzles.
+If vLLM cannot start, the script falls back to transformers.
 
-## 4. Reproduce the training
+## 3. Reproduce the submitted weights (one free Kaggle session)
+
+Open [`reproduce.ipynb`](reproduce.ipynb) on Kaggle, choose **GPU T4 x2**, turn the internet on, and run all cells. Or, in a
+terminal on the same machine:
 
 ```bash
-# a. Data (CPU, about 2 minutes, deterministic). The output is also included in data/.
-python -m datagen.build --seen 8000 --harder 11000 --novel 19000 --seed 7
-
-# b. Base model
+pip uninstall -y torchao          # Kaggle's old torchao breaks PEFT
 hf download Qwen/Qwen3-1.7B --revision 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e --local-dir weights/base
-
-# c. LoRA training: about 38 minutes on one free T4 (16 GB); stops at step 300, the checkpoint we submit
-python train_sft.py --model weights/base --train data/train_mix.jsonl.gz --max-tokens 5000000 \
-    --accum 4 --lr 2e-4 --rank 32 --alpha 32 --seed 0 --plan-steps 455 --stop-step 300 --out runs/main
-cp -r runs/main/adapter weights/adapter
-
-# d. Local score
-python solve.py --input data/eval_local.jsonl --output-dir out/ --weights-dir weights/
-python evaluate.py out/predictions.csv data/eval_local.jsonl --details
+torchrun --nproc_per_node 2 train_po.py --model weights/base --data data/final_train_b.jsonl.gz --out runs/final_b \
+    --lr 2e-4 --warmup 30 --seed 1
+python merge_lora.py --base weights/base --adapter runs/final_b/adapter --out weights
 ```
 
-**On Kaggle:** import and run [`reproduce.ipynb`](reproduce.ipynb) with a T4 GPU and internet on. The run fits in one session of the free weekly quota. On a T4 x2 session, use
-`torchrun --nproc_per_node 2 train_sft.py ...` with the same arguments. We trained on a free Colab T4, which is the
-same GPU; see [Limitations](#7-limitations).
+Training takes about 1.5 hours (2.9 GPU hours). It starts from the original Qwen3-1.7B and uses only
+`data/final_train_b.jsonl.gz`, which is in this repository. The configuration, loss and learning-rate log, hardware, GPU
+hours and weight hashes of our run are in [`logs/final_b/`](logs/final_b/). GPU training is not bit-exact, so a new run gives
+slightly different weights: a second run on another draw of the data (`final_train_a`) scored 0.649 on the development
+puzzles, against 0.657 for the submitted one.
 
-The submitted run's configuration, loss and learning-rate log, hardware, GPU hours and weight hashes are in
-[`logs/`](logs/).
+## 4. How the training data was made
+
+The training file holds 32,847 solutions: 20,347 were written by our practised model, a copy of the same Qwen3-1.7B, and
+12,500 are worked solutions for the five given families that the original model cannot start on its own. A model-written
+solution was kept only if the official `normalize_answer` found the right answer. These are the steps that led there:
+
+| Step | Command | Hardware | Log |
+|---|---|---|---|
+| 1. Make puzzles with one provable answer: 114 families for training, 24 held out | `python -m datagen.pool`, `python -m datagen.rl_pool` | laptop CPU | |
+| 2. Let the original model try 8,312 of them, four times each | `python sample.py ... base=none` | free Kaggle T4s | |
+| 3. Starter data: its own correct attempts, plus worked solutions for the five known families it cannot do alone | `python make_sft.py ...` | laptop CPU | [stage1](logs/stage1) |
+| 4. Practice: reinforcement learning, reward 1 for a right `ANSWER:` line and 0 otherwise | `python train_rl.py ...` | one H100 (Modal, free credits) | [practice](logs/practice) |
+| 5. Collect the practised model's correct solutions | `python sample.py ...`, `python make_final_data.py ...` | the same H100 | |
+| 6. Train the submitted weights from the original model | section 3 | free Kaggle T4 x2 | [final_b](logs/final_b) |
+
+The full commands are at the top of each script. All puzzles (`data/pool_*.jsonl.gz`), the starter data
+(`data/stage1.jsonl.gz`) and the final data (`data/final_train_b.jsonl.gz`) are included, so section 3 does not depend on
+the H100.
 
 ## 5. What is in the repository
 
 | Path | Purpose |
 |---|---|
-| `solve.py` | Inference: adaptive self-consistency with one model |
-| `train_sft.py` | LoRA trainer that fits a 16 GB T4 (length-bucketed token batches, loss on solution tokens only) |
-| `reproduce.ipynb` | Steps a to d as a notebook for a free Kaggle or Colab T4 |
-| `datagen/common.py` | Constraint engine: makes a puzzle, proves the answer unique, writes the deduction |
-| `datagen/harder.py` | Harder versions of the 8 given families |
-| `datagen/novel.py` | 62 new puzzle families (52 used for training, 10 held out) |
-| `datagen/augment.py` | New names and wording for the provided puzzles |
-| `datagen/build.py` | Builds the training mix and the local test, with leak checks |
-| `data/train_mix.jsonl.gz` | All 38,000 training puzzles we generated or augmented |
-| `data/eval_local.jsonl` | 600-puzzle local test: seen / harder / unseen (the 10 held-out families) |
-| `data/eval_bbh.jsonl`, `make_ood.py` | 200 BIG-Bench-Hard puzzles, evaluation only |
+| `solve.py` | Inference: voting in rounds with one model |
+| `ask.py` | Watch the model solve one puzzle |
+| `train_po.py` | LoRA trainer for one or two free T4s; made the submitted weights |
+| `merge_lora.py` | Merges an adapter into the base weights |
+| `soup.py`, `combine_lora.py` | Average two adapters (tested, no gain, not used) |
+| `surprise.py` | Measures how surprising a training text is to the original model |
+| `reproduce.ipynb` | Section 3 as a notebook for a free Kaggle T4 x2 session |
+| `train_rl.py` | Practice: GRPO with the TRL library |
+| `sample.py`, `make_sft.py`, `make_final_data.py`, `make_pairs.py` | Collect checked attempts and turn them into training data |
+| `datagen/` | Puzzle generators: harder versions of the 8 given families and 130 new families, with leak checks |
+| `data/` | All generated puzzles and training data, evaluation sets, and the final test |
+| `results/` | Raw outputs behind every number quoted here and in the report; `python results/table.py results/eval_sets/*.gz` prints the tables |
+| `logs/` | Configuration, loss and reward logs, hardware, GPU hours, weight hashes |
 | `report/` | Technical report (PDF and its HTML source) |
-| `ablation_eval.py` | Scores several adapters and settings in one process |
 | `evaluate.py`, `validate.py` | Organisers' scripts, unchanged |
-| `results/` | Every score quoted here and in the report |
-| `logs/` | Training config, loss log, hardware, GPU hours, weight hashes |
 
-## 6. Datasets, models and tools used
+## 6. Datasets, models and tools
 
 | What | Licence | Use |
 |---|---|---|
-| Qwen/Qwen3-1.7B @ `70d244cc86cc` | Apache-2.0 | Base model |
-| Organisers' starter kit (`train.jsonl`, `dev.jsonl`) | Competition | 8,000 augmented training puzzles; 200 dev puzzles in the local test |
-| Our own generators (`datagen/`) | This repository | 30,000 training puzzles, 400 local test puzzles |
+| Qwen/Qwen3-1.7B @ `70d244cc86cc` | Apache-2.0 | Base model; also wrote every model-written solution in the training data |
+| Organisers' starter kit (`train.jsonl.gz`, `dev.jsonl`) | Competition | Seen-type training puzzles and worked solutions; seen-type test puzzles |
+| Our own generators (`datagen/`) | This repository | All other puzzles |
 | BIG-Bench-Hard, 10 tasks | MIT | Evaluation only, never trained on |
+| TRL 1.21, PEFT, transformers, vLLM, PyTorch | Apache-2.0, BSD | Open-source libraries |
 
-No puzzle, solution or label was written by a language model: all generated data comes from the Python programs in
-`datagen/`. The code in this repository, the report and the video were made with the help of an AI coding assistant
-(Claude); it is not used at training or inference time.
+No other language model wrote training data. The code in this repository, the report and the video were made with the
+help of an AI coding assistant (Claude); it is not used at training or inference time.
 
-## 7. Limitations
+## 7. Limits
 
-- Our local test is easier than the organisers' (zero-shot scores 0.44 on ours and 0.245 on theirs), so compare
-  differences, not absolute numbers.
-- Our run was planned for 455 steps, but it hit a CUDA out-of-memory error after step 350. We submit its step-300
-  checkpoint. `train_sft.py` now sets an allocator option against memory fragmentation, and the command above
-  stops at step 300 with the same learning-rate schedule. We have not repeated the full run.
-- The submitted adapter was trained on a Colab T4. On Kaggle's T4 we ran the same `train_sft.py` for the two ablation
-  arms (1.4 M tokens each), not the full command above.
-- Each split of the final local test has about 100 puzzles, so a split accuracy is uncertain by roughly ±10 points.
+- Coding, scheduling and seating puzzles cause almost half of the wrong answers. The model states one false "must be" and
+  does not check its final order against the clues.
+- Our 24 unseen families were written by us and may be easier than the organisers' hidden ones. On BIG-Bench-Hard, a public
+  benchmark, the gain is smaller (39% to 50%, one answer).
+- The practice step used a rented H100. Its code, log and output data are included, and the submitted weights can be retrained
+  on free Kaggle GPUs without it.
 
 Code licence: see [LICENSE](LICENSE). The base model stays under Apache-2.0.

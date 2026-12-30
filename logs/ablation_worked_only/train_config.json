@@ -1,0 +1,40 @@
+{
+ "command": "train_po.py --model /tmp/base --data worked_only.jsonl.gz --out runs/worked_only --lr 2e-4 --warmup 20",
+ "args": {
+  "model": "/tmp/base",
+  "data": "worked_only.jsonl.gz",
+  "out": "runs/worked_only",
+  "init_adapter": null,
+  "beta": 0.1,
+  "alpha": 1.0,
+  "no_bad": false,
+  "lr": 0.0002,
+  "rank": 32,
+  "lora_alpha": 32,
+  "batch_tokens": 2600,
+  "accum": 8,
+  "warmup": 20,
+  "max_len": 1150,
+  "max_examples": 0,
+  "minutes": 0,
+  "bf16": false,
+  "seed": 0,
+  "save_every": 100
+ },
+ "base_model": "Qwen/Qwen3-1.7B @ 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+ "data": {
+  "file": "worked_only.jsonl.gz",
+  "sha256": "10cf9f3a096d11343671d03330790f6ca6a00417e9d4e6f20ada884f8d5fddc8",
+  "puzzles": 12500,
+  "pairs": 0,
+  "tokens": 5143259
+ },
+ "optimizer": "AdamW(betas=(0.9,0.99), wd=0), grad clip 1.0, linear warmup + cosine to 10%",
+ "precision": "torch.float16 (LoRA weights fp32)",
+ "versions": {
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "peft": "0.21.2"
+ }
+}

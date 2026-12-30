@@ -1,0 +1,40 @@
+{
+ "command": "/tmp/w/train_po.py --model /tmp/base --data /tmp/w/pairs_r1.jsonl --out /kaggle/working/pairs1 --lr 1e-4 --minutes 80",
+ "args": {
+  "model": "/tmp/base",
+  "data": "/tmp/w/pairs_r1.jsonl",
+  "out": "/kaggle/working/pairs1",
+  "init_adapter": null,
+  "beta": 0.1,
+  "alpha": 1.0,
+  "no_bad": false,
+  "lr": 0.0001,
+  "rank": 32,
+  "lora_alpha": 32,
+  "batch_tokens": 2600,
+  "accum": 8,
+  "warmup": 15,
+  "max_len": 1150,
+  "max_examples": 0,
+  "minutes": 80.0,
+  "bf16": false,
+  "seed": 0,
+  "save_every": 100
+ },
+ "base_model": "Qwen/Qwen3-1.7B @ 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+ "data": {
+  "file": "/tmp/w/pairs_r1.jsonl",
+  "sha256": "2f2767350187e8b658f0fcd532f92a10d8526a9d88f9beed89018bd1bbf3ff9a",
+  "puzzles": 3440,
+  "pairs": 2890,
+  "tokens": 2661506
+ },
+ "optimizer": "AdamW(betas=(0.9,0.99), wd=0), grad clip 1.0, linear warmup + cosine to 10%",
+ "precision": "torch.float16 (LoRA weights fp32)",
+ "versions": {
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "peft": "0.21.2"
+ }
+}

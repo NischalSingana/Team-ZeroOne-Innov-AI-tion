@@ -1,0 +1,26 @@
+{
+ "command": "train_rl.py --model weights/base --init runs/stage1/adapter --pool data/pool_rl.jsonl.gz --eval data/eval_sets.jsonl --out runs/rl --steps 520 --minutes 245 --gen-batch 512 --eval-every 40",
+ "note": "Planned for 520 steps, stopped by hand after step 361; the checkpoint of step 360 wrote the final training data.",
+ "args": {
+  "steps": 520,
+  "lr": 0.0001,
+  "warmup_steps": 10,
+  "schedule": "cosine",
+  "rank": 32,
+  "attempts_per_puzzle": 8,
+  "attempts_per_step": 512,
+  "micro_batch": 32,
+  "max_new_tokens": 1000,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "loss": "dapo",
+  "scale_rewards": "group",
+  "seed": 0
+ },
+ "reward": "1 if normalize_answer accepts the ANSWER line of a finished attempt, else 0",
+ "base_model": "Qwen/Qwen3-1.7B @ 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+ "gpu": "1 x NVIDIA H100 80GB (Modal)",
+ "wall_seconds": 12637,
+ "gpu_hours": 3.51,
+ "library": "trl 1.21"
+}

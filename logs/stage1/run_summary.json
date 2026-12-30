@@ -1,0 +1,13 @@
+{
+ "started_utc": "2026-12-30T06:56:06Z",
+ "gpu": "1 x NVIDIA H100 80GB HBM3",
+ "wall_seconds": 313,
+ "gpu_hours": 0.087,
+ "global_steps": 403,
+ "planned_steps": 403,
+ "stopped_early": false,
+ "skipped_microbatches": 0,
+ "weight_sha256": {
+  "adapter/adapter_model.safetensors": "8711f569536b917ccb7231ff46c66acc91c4307b468dbff306d7aafcbbda0eef"
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "command": "train_po.py --model /vol/base --data /vol/stage1.jsonl.gz --out /vol/stage1 --bf16 --batch-tokens 20000 --accum 1 --lr 2e-4 --warmup 20 --save-every 5000",
+ "args": {
+  "model": "/vol/base",
+  "data": "/vol/stage1.jsonl.gz",
+  "out": "/vol/stage1",
+  "init_adapter": null,
+  "beta": 0.1,
+  "alpha": 1.0,
+  "no_bad": false,
+  "lr": 0.0002,
+  "rank": 32,
+  "lora_alpha": 32,
+  "batch_tokens": 20000,
+  "accum": 1,
+  "warmup": 20,
+  "max_len": 1150,
+  "max_examples": 0,
+  "minutes": 0,
+  "bf16": true,
+  "seed": 0,
+  "save_every": 5000
+ },
+ "base_model": "Qwen/Qwen3-1.7B @ 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+ "data": {
+  "file": "/vol/stage1.jsonl.gz",
+  "sha256": "e7512f18bbfb273b790e161d4daa52a2ab7deb27997ab7adb834eb41ff861a13",
+  "puzzles": 18798,
+  "pairs": 0,
+  "tokens": 6961473
+ },
+ "optimizer": "AdamW(betas=(0.9,0.99), wd=0), grad clip 1.0, linear warmup + cosine to 10%",
+ "precision": "torch.bfloat16 (LoRA weights fp32)",
+ "versions": {
+  "python": "3.12.16",
+  "torch": "2.13.0+cu130",
+  "transformers": "5.19.0",
+  "peft": "0.22.0"
+ }
+}
