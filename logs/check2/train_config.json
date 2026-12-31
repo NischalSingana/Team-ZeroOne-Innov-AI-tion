@@ -1,0 +1,27 @@
+{
+ "command": "train_check.py --model weights_final_b --init-adapter runs/check1/adapter --data data/check2.jsonl.gz --lr 8e-5 --batch-tokens 2700 --save-every 60 --seed 3 --out runs/check2",
+ "args": {
+  "model": "weights of final_b",
+  "data": "check2.jsonl.gz",
+  "out": "runs/check2",
+  "every": 0.2,
+  "lr": 8e-05,
+  "rank": 32,
+  "batch_tokens": 2700,
+  "accum": 8,
+  "warmup": 20,
+  "max_len": 1700,
+  "max_examples": 0,
+  "bf16": false,
+  "seed": 3,
+  "init_adapter": "runs/check1/adapter",
+  "save_every": 60
+ },
+ "data": {
+  "file": "check2.jsonl.gz",
+  "solutions": 22058
+ },
+ "optimizer": "AdamW(betas=(0.9,0.99), wd=0), grad clip 1.0, linear warmup + cosine to 10%",
+ "precision": "torch.float16 (LoRA weights fp32)",
+ "note": "Ran on a single T4 of Google Colab. The session ended before the log files were copied, so progress.jsonl holds the progress lines as they were read during training (47 of 76)."
+}

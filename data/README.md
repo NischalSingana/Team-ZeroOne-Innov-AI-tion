@@ -1,23 +1,50 @@
 # Data
 
+**Training files of the submitted weights** (used by `reproduce.sh`):
+
+| File | Contents | Trains |
+|---|---|---|
+| `part1_right.jsonl.gz` | 26,094 right solutions of the first practised model, 4,000 worked letter codes | Solver, part 1 |
+| `part2_right.jsonl.gz` | 18,545 right solutions of the second practised model, 3,666 worked letter codes | Part 2 = first solver |
+| `part3_pairs.jsonl.gz` | 9,353 pairs of a right and a wrong solution to the same puzzle, by the second practised model | Part 3 = second solver |
+| `final_train_b.jsonl.gz` | 20,347 right solutions of the first practised model, 12,500 worked solutions for five given families | Previous solver, on which the checker takes its first two lessons |
+| `check1.jsonl.gz`, `check2.jsonl.gz` | 17,272 and 22,058 solutions of the first practised model, labelled right or wrong | Checker, lessons 1 and 2 |
+| `check3.jsonl.gz` | 31,871 solutions of the second practised model, labelled right or wrong; in 7,283 lines two solutions stand side by side | Lesson 3 = checker |
+
+**Where they come from**
+
+| File | Contents |
+|---|---|
+| `attempts_1.jsonl.gz` | 104,000 attempts of the first practised model at 26,000 puzzles: all of `pool_r5` and 11,000 random ones of `pool_rl` |
+| `attempts_2_given.jsonl.gz`, `attempts_2_other.jsonl.gz` | 130,000 attempts of the second practised model at 25,000 puzzles of `pool_h2`, `pool_h2_choice` and `pool_h4` |
+| `pool_rl.jsonl.gz` | 48,000 puzzles for the first practice, weighted by how much each family can still teach |
+| `pool_rl4.jsonl.gz` | 12,870 puzzles for the second practice, mostly kinds that part 1 still got wrong |
+| `pool_rl2.jsonl.gz` | 31,148 puzzles for the practice runs that were not used |
+| `pool_h2.jsonl.gz`, `pool_h4.jsonl.gz` | 28,047 puzzles for the second collection |
+| `pool_h2_choice.jsonl.gz` | 1,500 multiple-choice puzzles, answered by the letter of the option |
+| `pool_r1.jsonl.gz` to `pool_r5.jsonl.gz` | 15,000 puzzles each, spread evenly over the families |
+| `stage1.jsonl.gz` | Starter lesson before the first practice: 6,298 right attempts of the original model, 12,500 worked solutions |
+| `family_rates.json`, `family_rates_2.json` | How often the original and the practised model solve each family: weights of the practice pools |
+
+`bash make_training_files.sh` rebuilds the six new training files from the attempts and compares them with the ones here.
+`python check_data.py` shows that no puzzle of the locked test and no held-out family is in any of them.
+
+**Tests**
+
 | File | Contents | Used for |
 |---|---|---|
-| `final_train_b.jsonl.gz` | 20,347 checked solutions written by the practised model and 12,500 worked solutions for five known families | **Training of the submitted weights** |
-| `final_train_a.jsonl.gz` | The same recipe, another draw: 20,245 and 12,500 solutions | Second run, to see how much the result varies (`logs/final_a`) |
-| `stage1.jsonl.gz` | 6,298 correct attempts of the original model and 12,500 worked solutions for five known families | Starter lesson before practice |
-| `pool_rl.jsonl.gz` | 48,000 puzzles with computed answers, weighted by how much each family can still teach | Practice (reinforcement learning) |
-| `pool_r1.jsonl.gz` to `pool_r5.jsonl.gz` | 15,000 puzzles each, spread evenly over the families | First attempts, comparison runs, final solutions |
-| `family_rates.json` | How often the original model solves each family | Weights of the practice pool |
+| `final_test.jsonl` | 1,280 puzzles | The locked test, only for the final table |
 | `eval_sets.jsonl` | 1,010 development puzzles | Every choice we made |
-| `final_test.jsonl` | 1,280 puzzles | The final table only |
 | `eval_bbh.jsonl` | 200 BIG-Bench-Hard puzzles, converted by `make_ood.py` (also part of `eval_sets.jsonl`) | Evaluation only |
-| `train.jsonl.gz`, `dev.jsonl`, `dev_unlabeled.jsonl` | The organisers' starter kit | Seen-type puzzles and worked solutions |
-| `train_mix.jsonl.gz`, `eval_local.jsonl` | Training mix and local test of our first submission (commit `c779120`) | 600 development puzzles come from `eval_local.jsonl` |
 
-`python -m datagen.final_test` stops a question from entering the final test if it occurs in any other file here.
+**Other files**
 
-The practised model wrote its solutions for 26,000 puzzles: all of `pool_r5.jsonl.gz` and 11,000 puzzles drawn at random
-from `pool_rl.jsonl.gz`. The two final training files are
-different draws, but not strictly separate: 1,465 lines (4%) are the same in both, mostly worked solutions.
+| File | Contents |
+|---|---|
+| `train.jsonl.gz`, `dev.jsonl`, `dev_unlabeled.jsonl` | The organisers' starter kit: seen-type puzzles and worked solutions |
+| `final_train_a.jsonl.gz` | The recipe of `final_train_b` on another draw, to see how much the result varies |
+| `train_mix.jsonl.gz`, `eval_local.jsonl` | Training mix (not used any more) and local test of our first version; 600 development puzzles come from `eval_local.jsonl` |
 
-In every training file, a line holds the puzzle (`question`), its `family`, its `source` and the solution (`good.text`).
+In a training file, a line holds the puzzle (`question`), its `family`, its `source` and the solution: `good.text` (and
+`bad.text` in pairs) for the solvers, `solution` with the label `right` for the checker. In an attempts file, `id` points to
+the puzzle in its pool, `ok` is 1 if the official normaliser accepted the answer, and `n` is the number of tokens.

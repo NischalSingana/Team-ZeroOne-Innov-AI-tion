@@ -1,0 +1,9 @@
+{
+ "gpu": "1 x Tesla T4 (Google Colab)",
+ "wall_seconds": 8460,
+ "gpu_hours": 2.35,
+ "global_steps": 768,
+ "weight_sha256": {
+  "adapter/adapter_model.safetensors": "28977a6a98140a828bdaee92d4336b00a53ef113552333f012ef353cc6194a8d"
+ }
+}

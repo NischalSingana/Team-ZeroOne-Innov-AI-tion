@@ -34,6 +34,7 @@ def main():
     ap.add_argument("--skip", type=int, default=0, help="leave out the first puzzles of the file")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--block", type=int, default=0, help="save after every so many puzzles, so that a long run cannot be lost")
     a = ap.parse_args()
     import torch
     from vllm import LLM, SamplingParams
@@ -50,21 +51,27 @@ def main():
     for k, x in enumerate(a.adapters):
         name, d = x.split("=", 1)
         t = time.time()
-        outs = llm.generate(P, SamplingParams(n=a.n, temperature=a.temp, top_p=a.top_p, max_tokens=a.max_new, seed=a.seed, logprobs=0), lora_request=None if d == "none" else LoRARequest(name, k + 1, d), use_tqdm=False)
-        good = tot = 0
+        good = tot = done = 0
+        B = a.block or len(rows)
         with gzip.open(f"{a.out}/{name}.jsonl.gz", "wt") as f:
-            for r, o in zip(rows, outs):
-                g = normalize_answer(r["answer"], r["answer_type"])
-                for c in o.outputs:
-                    fin = int(c.finish_reason == "stop")
-                    try:
-                        p = normalize_answer(extract_answer(c.text), r["answer_type"])
-                    except IndexError:
-                        p = ""
-                    ok = int(p != "" and p == g and fin)
-                    same = int(tok(c.text, add_special_tokens=False)["input_ids"] == [t for t in c.token_ids if t != 151645])
-                    f.write(json.dumps(dict(id=r["id"], set=r.get("set") or r.get("split") or r.get("source"), family=r["family"], ok=ok, p=p, n=len(c.token_ids), fin=fin, lp=round(c.cumulative_logprob or 0.0, 3), same=same, text=c.text), ensure_ascii=False) + "\n")
-                    good, tot = good + ok, tot + len(c.token_ids)
+            for b in range(0, len(rows), B):
+                outs = llm.generate(P[b:b + B], SamplingParams(n=a.n, temperature=a.temp, top_p=a.top_p, max_tokens=a.max_new, seed=a.seed, logprobs=0), lora_request=None if d == "none" else LoRARequest(name, k + 1, d), use_tqdm=False)
+                for r, o in zip(rows[b:b + B], outs):
+                    g = normalize_answer(r["answer"], r["answer_type"])
+                    for c in o.outputs:
+                        fin = int(c.finish_reason == "stop")
+                        try:
+                            p = normalize_answer(extract_answer(c.text), r["answer_type"])
+                        except IndexError:
+                            p = ""
+                        ok = int(p != "" and p == g and fin)
+                        same = int(tok(c.text, add_special_tokens=False)["input_ids"] == [t for t in c.token_ids if t != 151645])
+                        f.write(json.dumps(dict(id=r["id"], set=r.get("set") or r.get("split") or r.get("source"), family=r["family"], ok=ok, p=p, n=len(c.token_ids), fin=fin, lp=round(c.cumulative_logprob or 0.0, 3), same=same, text=c.text), ensure_ascii=False) + "\n")
+                        good, tot = good + ok, tot + len(c.token_ids)
+                f.flush()
+                done += len(outs)
+                if a.block:
+                    print(f"[{time.time() - t:.0f}s] {done}/{len(rows)} puzzles, {good / done / a.n:.3f} correct", flush=True)
         dt = time.time() - t
         print(f"{name}: {good / len(rows) / a.n:.3f} correct, {tot / len(rows) / a.n:.0f} tokens per attempt, {tot / dt:.0f} tokens/s, {dt:.0f}s", flush=True)
 

@@ -1,0 +1,25 @@
+{
+ "command": "train_rl.py --model weights/base --init runs/rl/checkpoint-360 --pool data/pool_rl2.jsonl.gz --eval data/eval_sets.jsonl --out runs/rl3 --steps 420 --minutes 262 --lr 7e-5 --gen-batch 512 --eval-every 40 --stop-drop 0.05",
+ "note": "Continued the first practice for 240 more steps on a wider pool. The development objective stayed at 0.64 to 0.68, so it was stopped. Nothing of this run is used.",
+ "args": {
+  "steps": 420,
+  "lr": 7e-05,
+  "scale_rewards": "group",
+  "rank": 32,
+  "attempts_per_puzzle": 8,
+  "attempts_per_step": 512,
+  "attempts_per_generation_round": 512,
+  "micro_batch": 32,
+  "max_new_tokens": 1000,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "loss": "dapo",
+  "schedule": "cosine",
+  "warmup_steps": 10,
+  "seed": 0
+ },
+ "reward": "1 if normalize_answer accepts the ANSWER line of a finished attempt, else 0",
+ "base_model": "Qwen/Qwen3-1.7B @ 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+ "gpu": "1 x NVIDIA H100 80GB (Modal)",
+ "gpu_hours": 2.83
+}

@@ -1,0 +1,26 @@
+{
+ "command": "train_rl.py --model weights/base --init <average of final_a and final_b> --pool <first version of data/pool_rl2.jsonl.gz> --eval data/eval_sets.jsonl --out runs/rl2 --steps 480 --minutes 298 --gen-batch 512 --eval-every 60 --scale batch --short 0.1",
+ "note": "Stopped at step 60: the development objective fell from 0.67 to 0.60. Too few puzzles of the given families, rewards scaled over the whole batch and a small bonus for short solutions. Nothing of this run is used.",
+ "args": {
+  "steps": 480,
+  "lr": 0.0001,
+  "scale_rewards": "batch",
+  "bonus_for_short_solutions": 0.1,
+  "rank": 32,
+  "attempts_per_puzzle": 8,
+  "attempts_per_step": 512,
+  "attempts_per_generation_round": 512,
+  "micro_batch": 32,
+  "max_new_tokens": 1000,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "loss": "dapo",
+  "schedule": "cosine",
+  "warmup_steps": 10,
+  "seed": 0
+ },
+ "reward": "1 if normalize_answer accepts the ANSWER line of a finished attempt, else 0, minus 0.1 per 1,000 tokens",
+ "base_model": "Qwen/Qwen3-1.7B @ 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+ "gpu": "1 x NVIDIA H100 80GB (Modal)",
+ "gpu_hours": 0.75
+}

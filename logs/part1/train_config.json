@@ -1,0 +1,41 @@
+{
+ "command": "train_po.py --model /tmp/base --data trial_d.jsonl.gz --out /kaggle/working/trial_d --lr 2e-4 --warmup 30 --seed 1",
+ "args": {
+  "model": "/tmp/base",
+  "data": "trial_d.jsonl.gz",
+  "out": "/kaggle/working/trial_d",
+  "init_adapter": null,
+  "beta": 0.1,
+  "alpha": 1.0,
+  "no_bad": false,
+  "teacher": null,
+  "lr": 0.0002,
+  "rank": 32,
+  "lora_alpha": 32,
+  "batch_tokens": 2600,
+  "accum": 8,
+  "warmup": 30,
+  "max_len": 1150,
+  "max_examples": 0,
+  "minutes": 0,
+  "bf16": false,
+  "seed": 1,
+  "save_every": 100
+ },
+ "base_model": "Qwen/Qwen3-1.7B @ 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+ "data": {
+  "file": "trial_d.jsonl.gz",
+  "sha256": "947ad4225a36c31371ad2393a184577cff02ec7921ebc28f79a8d4d519b40464",
+  "puzzles": 30037,
+  "pairs": 0,
+  "tokens": 13291340
+ },
+ "optimizer": "AdamW(betas=(0.9,0.99), wd=0), grad clip 1.0, linear warmup + cosine to 10%",
+ "precision": "torch.float16 (LoRA weights fp32)",
+ "versions": {
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "peft": "0.21.2"
+ }
+}

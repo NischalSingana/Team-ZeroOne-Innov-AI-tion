@@ -1,0 +1,35 @@
+{
+ "command": "train_check.py --model /tmp/solver --init-adapter check2 --data check_train3.jsonl.gz --compare 1 --max-len 2048 --lr 1e-4 --warmup 30 --seed 3 --out /kaggle/working/check3 --save-every 200",
+ "args": {
+  "model": "/tmp/solver",
+  "data": "check_train3.jsonl.gz",
+  "out": "/kaggle/working/check3",
+  "init_adapter": "check2",
+  "save_every": 200,
+  "every": 0.2,
+  "compare": 1.0,
+  "lr": 0.0001,
+  "rank": 32,
+  "batch_tokens": 3000,
+  "accum": 8,
+  "warmup": 30,
+  "max_len": 2048,
+  "max_examples": 0,
+  "bf16": false,
+  "seed": 3
+ },
+ "data": {
+  "file": "check_train3.jsonl.gz",
+  "sha256": "f9f9579b0e4037dfc142a262fa6ac66ba1dc55605fcbcfe3dac578f90d554864",
+  "solutions": 31769,
+  "tokens": 24865583
+ },
+ "optimizer": "AdamW(betas=(0.9,0.99), wd=0), grad clip 1.0, linear warmup + cosine to 10%",
+ "precision": "torch.float16 (LoRA weights fp32)",
+ "versions": {
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "peft": "0.21.2"
+ }
+}

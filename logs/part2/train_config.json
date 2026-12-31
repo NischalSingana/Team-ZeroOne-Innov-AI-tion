@@ -1,0 +1,41 @@
+{
+ "command": "train_po.py --model /tmp/base --init-adapter part1 --data part2_right.jsonl.gz --lr 1.5e-4 --warmup 20 --seed 2 --out /kaggle/working/part2",
+ "args": {
+  "model": "/tmp/base",
+  "data": "part2_right.jsonl.gz",
+  "out": "/kaggle/working/part2",
+  "init_adapter": "part1",
+  "beta": 0.1,
+  "alpha": 1.0,
+  "no_bad": false,
+  "teacher": null,
+  "lr": 0.00015,
+  "rank": 32,
+  "lora_alpha": 32,
+  "batch_tokens": 2600,
+  "accum": 8,
+  "warmup": 20,
+  "max_len": 1150,
+  "max_examples": 0,
+  "minutes": 0,
+  "bf16": false,
+  "seed": 2,
+  "save_every": 100
+ },
+ "base_model": "Qwen/Qwen3-1.7B @ 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+ "data": {
+  "file": "part2_right.jsonl.gz",
+  "sha256": "f5b332aac4b65da3ad19b2bd9c718943fbc3766831f3bb7392268aba4cb1301f",
+  "puzzles": 22183,
+  "pairs": 0,
+  "tokens": 10890458
+ },
+ "optimizer": "AdamW(betas=(0.9,0.99), wd=0), grad clip 1.0, linear warmup + cosine to 10%",
+ "precision": "torch.float16 (LoRA weights fp32)",
+ "versions": {
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "peft": "0.21.2"
+ }
+}

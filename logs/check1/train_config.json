@@ -1,0 +1,32 @@
+{
+ "command": "train_check.py --model /tmp/solver --data check_train.jsonl --out /kaggle/working/check1",
+ "args": {
+  "model": "/tmp/solver",
+  "data": "check_train.jsonl",
+  "out": "/kaggle/working/check1",
+  "every": 0.2,
+  "lr": 0.0001,
+  "rank": 32,
+  "batch_tokens": 3000,
+  "accum": 8,
+  "warmup": 20,
+  "max_len": 1700,
+  "max_examples": 0,
+  "bf16": false,
+  "seed": 0
+ },
+ "data": {
+  "file": "check_train.jsonl",
+  "sha256": "90eafec36fad6c6db3e9e3503f1d72cd4771a0c08c489c7e7f1b753b3934d2c7",
+  "solutions": 17272,
+  "tokens": 11127491
+ },
+ "optimizer": "AdamW(betas=(0.9,0.99), wd=0), grad clip 1.0, linear warmup + cosine to 10%",
+ "precision": "torch.float16 (LoRA weights fp32)",
+ "versions": {
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "peft": "0.21.2"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "command": "train_rl.py --model weights/base --init runs/part1/adapter --pool data/pool_rl4.jsonl.gz --eval data/eval_sets.jsonl --out runs/practice_2 --steps 145 --minutes 102 --lr 1e-4 --gen-batch 512 --eval-every 40 --stop-drop 0.05",
+ "note": "Second practice, started from part 1. Its last checkpoint wrote the 130,000 attempts of data/attempts_2*.jsonl.gz.",
+ "args": {
+  "steps": 145,
+  "lr": 0.0001,
+  "scale_rewards": "group",
+  "rank": 32,
+  "attempts_per_puzzle": 8,
+  "attempts_per_step": 512,
+  "attempts_per_generation_round": 512,
+  "micro_batch": 32,
+  "max_new_tokens": 1000,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "loss": "dapo",
+  "schedule": "cosine",
+  "warmup_steps": 10,
+  "seed": 0
+ },
+ "reward": "1 if normalize_answer accepts the ANSWER line of a finished attempt, else 0",
+ "base_model": "Qwen/Qwen3-1.7B @ 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+ "gpu": "1 x NVIDIA H100 80GB (Modal)",
+ "gpu_hours": 1.65
+}

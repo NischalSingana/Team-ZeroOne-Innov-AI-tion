@@ -1,0 +1,14 @@
+[148s] vllm ready, 2000 puzzles, 1,825,170,432 parameters, two solvers, with the checker
+[1091s] 768/2000 puzzles x 2
+[2099s] 1536/2000 puzzles x 2
+[2557s] 2000/2000 puzzles x 2
+[3772s] 1536/2000 puzzles x 1 by the second solver
+[4061s] 2000/2000 puzzles x 1 by the second solver
+[4716s] 5622 solutions checked
+[4716s] after round 1: 1115 puzzles undecided
+[5648s] 1115/1115 puzzles x 1
+[6323s] 517/1115 puzzles x 1 by the second solver
+time limit reached
+[6507s] 1024 solutions checked
+[6507s] after round 2: 1103 puzzles undecided
+done in 6508s, mean 1703 generated tokens/puzzle

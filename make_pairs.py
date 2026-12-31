@@ -40,6 +40,7 @@ def main():
     ap.add_argument("--per-puzzle", type=int, default=2)
     ap.add_argument("--keep-solved", type=float, default=0.25)
     ap.add_argument("--max-tokens", type=int, default=720, help="longest good attempt")
+    ap.add_argument("--extra", nargs="*", default=[], help="files with worked solutions, used in full")
     ap.add_argument("--long-bad", type=float, default=0.25, help="chance to use an unfinished attempt as the wrong one when finished ones exist too")
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args()
@@ -81,6 +82,11 @@ def main():
         elif random.random() < a.keep_solved:
             out.append(dict(q, good=s(random.choice(C)), bad=None))
             st["kept solved"] += 1
+    held = {r["question"] for p in ("data/eval_sets.jsonl", "data/dev.jsonl", "data/final_test.jsonl") for r in rd(p)}
+    for p in a.extra:
+        out += rd(p)
+        st["worked"] = len(out) - st["pairs"] - st["kept solved"]
+    assert not held & {r["question"] for r in out}
     random.shuffle(out)
     with gzip.GzipFile(a.out, "wb", mtime=0) as f:
         f.write("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in out).encode())

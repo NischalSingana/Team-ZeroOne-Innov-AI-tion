@@ -1,0 +1,31 @@
+{
+ "n_params": 1720574976,
+ "base_model": "Qwen/Qwen3-1.7B",
+ "weight_sha256": {
+  "model-00001-of-00002.safetensors": "63e9b3101baa37dd32a11c986023d02b9073dbe002e3822a7e23d23ee7ec82c2",
+  "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+ },
+ "engine": "vllm",
+ "n_puzzles": 1280,
+ "n_answered": 1280,
+ "puzzles_per_round": [
+  1280,
+  595,
+  439,
+  347,
+  280
+ ],
+ "mean_generated_tokens": 3741.93359375,
+ "sampling": {
+  "rounds": "5,3,4,4,4",
+  "lead": 4,
+  "temp": 0.6
+ },
+ "gpus": [
+  "NVIDIA H100 80GB HBM3"
+ ],
+ "torch": "2.13.0+cu130",
+ "transformers": "5.19.0",
+ "python": "3.12.16",
+ "wall_seconds": 724.9
+}
